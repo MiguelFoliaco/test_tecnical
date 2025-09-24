@@ -1,0 +1,34 @@
+### Get All
+GET http://localhost:8080/tickets
+Accept: application/json
+
+### Get All with pagination
+GET http://localhost:8080/tickets?page=1&page_size=3
+Accept: application/json
+
+
+### Get all by id
+GET http://localhost:8080/ticket/2
+Accept: application/json
+
+### Update by id
+PUT http://localhost:8080/ticket/2
+Content-Type: application/json
+
+{
+     "status": "closed",
+    "username": "Jane Doe 2"
+}
+
+### Create 
+POST http://localhost:8080/ticket
+Content-Type: application/json
+
+{
+    "status": "closed",
+    "username": "Jane Doe 2"
+}
+
+### Delete ticket
+DELETE http://localhost:8080/ticket/2
+Content-Type: application/json

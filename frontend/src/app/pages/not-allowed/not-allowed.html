@@ -1,0 +1,29 @@
+<div class="min-h-screen flex items-center justify-center">
+  <div class="flex flex-col items-center gap-6 text-center">
+    <div class="w-14 h-14 flex items-center justify-center bg-red-50 dark:bg-error/30 rounded-full border border-error">
+      <mat-icon>info</mat-icon>
+    </div>
+
+    <h1 class="text-2xl font-semibold text-error">Access not allowed</h1>
+
+    <p class="text-sm">You do not have permission to view this profile. If you think this is an
+      error, contact the administrator or try another account.</p>
+
+
+    <div class="w-full bg-base-300/40 border border-gray-700  rounded-lg p-4 text-left">
+      <p class="text-xs text-gray-500 dark:text-gray-300">Reason:</p>
+      <p class="mt-1 text-sm ">The user has a <strong>score</strong> lower than the <strong>allowed score</strong>
+        ({{valScore}}) or the profile is restricted.
+        allowed ({{valScore}}) or the profile is restricted.</p>
+    </div>
+
+
+    <div class="flex gap-3 w-full">
+      <a href="/" class="btn btn-error w-full">Back</a>
+    </div>
+
+
+    <p class="text-[11px] text-gray-400">Rule ID: <span
+        class="font-medium text-gray-600 dark:text-gray-300">GUARD-SCORE-{{valScore}}</span></p>
+  </div>
+</div>

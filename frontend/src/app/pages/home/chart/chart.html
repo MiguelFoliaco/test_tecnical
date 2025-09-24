@@ -1,0 +1,11 @@
+<div class="w-full border border-stone-500 rounded-sm min-h-[430px] flex items-center justify-center flex-col p-2">
+  <div class="w-[400px] h-[400px] relative flex items-center justify-center">
+    @if(!show()){
+    <mat-icon
+      style="filter:blur(10px);font-size: 400px; width: 400px; height: 400px; position:absolute; top: 0; left: 0;">bar_chart</mat-icon>
+    }
+    <canvas #chart class="w-0 h-0">
+    </canvas>
+  </div>
+  <button [disabled]="disabled()" class="btn btn-primary mt-auto" (click)="showChart()">Load charts</button>
+</div>

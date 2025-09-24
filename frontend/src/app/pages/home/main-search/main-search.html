@@ -1,0 +1,56 @@
+<div class="p-2 w-full h-[82vh]">
+  <div class="border-b border-base-300">
+    <h1 class=" text-lg mb-2">Search at Github</h1>
+  </div>
+  <div class="p-2">
+    <fieldset class="fieldset">
+      <div class="join w-full">
+        <input [formControl]="searchValue" (keyup.enter)="searchUserText()" type="text" placeholder="Search a user"
+          class="input input-md w-full join-item focus:outline-none placeholder:text-sm placeholder:text-gray-400">
+
+        <button (click)="searchUserText()" [disabled]="loading()"
+          class="btn btn-primary btn-md shadow-none rounded-br rounded-tr">
+          @if (loading()) {
+          <span class="loading"></span>
+          }
+          @else{
+          <mat-icon class="join-item">search</mat-icon>
+          }
+        </button>
+      </div>
+      <div class="w-full flex items-center  mt-2">
+        @if(validated()){
+        <p class="text-sm text-error">{{validated()}}</p>
+        }
+        <div class="flex ml-auto gap-2 items-center">
+          <p>Suggest: </p>
+          <div (click)="searchSuggestions('doublevpartners')"
+            class="hover:scale-95 transition-all cursor-pointer badge badge-soft badge-info">doublevpartners</div>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+  <div class="p-2 mt-2">
+    <p class="label">Results: {{this.globalStore.usersResponse().total_count}}</p>
+
+    <div class="w-full h-[50vh] relative mt-2 flex flex-col overflow-y-scroll">
+      @if(globalStore.usersResponse().items.length === 0) {
+      <p class="text-2xl text-center pt-30">No results</p>
+      }
+      @else{
+      @for (user of globalStore.usersResponse().items; track user.id) {
+      <app-list-item-user [user]="user"></app-list-item-user>
+      }
+
+      }
+    </div>
+    <div class="w-full flex justify-center mt-auto">
+      <div class="join">
+        <button (click)="prev()" [disabled]="!availableButtonPrev()" class="join-item btn">«</button>
+        <button class="join-item btn">{{globalStore.usersResponse().items.length===0 ? 0 : currentPage()}}</button>
+        <button (click)="next()" [disabled]="!availableButtonNext()" class="join-item btn">»</button>
+      </div>
+    </div>
+  </div>
+
+</div>

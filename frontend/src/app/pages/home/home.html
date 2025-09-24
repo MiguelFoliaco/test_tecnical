@@ -1,0 +1,13 @@
+<main class="h-screen w-screen flex items-center justify-center gap-10">
+  @if(error()){
+  <div role="alert" class="alert alert-error fixed bottom-5 right-5">
+    <mat-icon>error</mat-icon>
+    <span>{{error()}}</span>
+    <button (click)="closeAlert()" class="btn btn-sm btn-circle">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  }
+  <app-main-search class="w-6/12 bg-base-100 p-3 border border-base-300 rounded shadow-2xl"></app-main-search>
+  <app-chart class="w-4/12"></app-chart>
+</main>

@@ -1,0 +1,29 @@
+# Compilados de Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Archivos de prueba
+*.test
+
+# Binarios generados
+*.out
+
+# Carpetas de build o bin
+/bin/
+/build/
+/dist/
+
+# Dependencias externas
+vendor/
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.iml
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
